@@ -20,6 +20,7 @@ class TicketAnalysis(BaseModel):
     sentiment_score: int = Field(..., ge=1, le=5, description="1 = Very Angry, 5 = Happy")
     summary: str
     suggested_reply: str
+    requires_human_escalation: bool
 
 @app.post("/analyze", response_model=TicketAnalysis)
 async def analyze_ticket(request: TicketRequest):
@@ -35,3 +36,7 @@ async def analyze_ticket(request: TicketRequest):
         response_format=TicketAnalysis,
     )
     return completion.choices[0].message.parsed
+@app.get("/health")
+async def health_check():
+       return {"status":"running","model": "llama3.2.3b"}
+    
